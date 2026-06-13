@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  /* لوحة الألوان - عيادة جراحة وتجميل */
+  --color-ink: #16302E;        /* أخضر مزرق غامق - النصوص الأساسية والشريط الجانبي */
+  --color-ink-light: #284B47;  /* درجة أفتح من الأساسي */
+  --color-parchment: #F7F2EA;  /* خلفية دافئة */
+  --color-paper: #FFFFFF;      /* بطاقات */
+  --color-gold: #C28A4D;        /* لون مميز - ذهبي ترابي */
+  --color-gold-light: #E8D2B5;
+  --color-sage: #9CB5AC;        /* أخضر فاتح هادئ */
+  --color-line: #E6DDD0;        /* خطوط فاصلة */
+  --color-text: #2B2520;
+  --color-muted: #8A7F72;
+  --color-danger: #B5564A;
+  --color-success: #5A8A6E;
+  --color-warning: #C28A4D;
+
+  --font-display: "Amiri", serif;
+  --font-body: "Tajawal", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+}
+
+body {
+  background: var(--color-parchment);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+}
+
+.btn-primary {
+  background: var(--color-ink);
+  color: var(--color-parchment);
+  border-radius: 10px;
+  transition: background 0.18s ease, transform 0.06s ease;
+}
+.btn-primary:hover {
+  background: var(--color-ink-light);
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-gold {
+  background: var(--color-gold);
+  color: #fff;
+  border-radius: 10px;
+  transition: filter 0.18s ease, transform 0.06s ease;
+}
+.btn-gold:hover {
+  filter: brightness(1.07);
+}
+.btn-gold:active {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  color: var(--color-text);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-ghost:hover {
+  background: var(--color-gold-light);
+  border-color: var(--color-gold);
+}
+
+.input-field {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-body);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+.input-field:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px var(--color-gold-light);
+  outline: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge-pending { background: #F3E4D2; color: #9A6B30; }
+.badge-confirmed { background: #DCEBE4; color: #3E7A5C; }
+.badge-completed { background: #DCE6E3; color: #2E5650; }
+.badge-cancelled { background: #F3DAD6; color: #A4453A; }
+.badge-no_show { background: #ECE6DC; color: #8A7F72; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.4s ease both;
+}
